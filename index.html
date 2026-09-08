@@ -9,14 +9,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=mobile-education-3" />
+    <link rel="stylesheet" href="styles.css?v=rail-alignment-10" />
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="profile-layout.css" />
   </head>
   <body data-title-zh="肖友凯 — 学术主页" data-title-en="Kyle Xiao — Academic Homepage">
     <header class="site-header">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="Home">
         <span class="brand-mark">K.</span>
-        <span class="brand-copy"><strong data-zh="肖友凯" data-en="Kyle Xiao">肖友凯</strong><small>PERSONAL ACADEMIC HOMEPAGE</small></span>
       </a>
       <div class="header-actions">
         <button class="language-toggle" type="button" aria-label="切换至英文">
@@ -27,30 +27,32 @@
       </div>
     </header>
 
-    <main class="cover home-scroll-target" id="home" data-section="index.html">
-      <section class="cover-profile reveal">
-        <div class="cover-portrait">
-          <img src="图像资源/头像.jpg" alt="肖友凯的个人照片" data-zh-alt="肖友凯的个人照片" data-en-alt="Portrait of Youkai (Kyle) Xiao" />
+    <aside class="identity-rail" id="home">
+      <div class="identity-fixed">
+        <div class="identity-portrait">
+          <img src="证件照.JPG" alt="肖友凯的个人照片" data-zh-alt="肖友凯的个人照片" data-en-alt="Portrait of Youkai (Kyle) Xiao" />
         </div>
-        <div class="profile-copy">
-          <p class="eyebrow" data-zh="市场营销 · 消费者行为" data-en="MARKETING · CONSUMER BEHAVIOR">市场营销 · 消费者行为</p>
-          <h1 class="bilingual-name" aria-label="肖友凯, Youkai (Kyle) Xiao">
-            <span class="name-zh">肖友凯</span>
-            <span class="name-en">Youkai (Kyle) Xiao</span>
+          <h1 class="identity-name" aria-label="肖友凯, Youkai (Kyle) Xiao">
+            <span class="identity-zh">肖友凯</span>
+            <span class="identity-en">Youkai (Kyle) Xiao</span>
           </h1>
-          <div class="profile-links">
+      </div>
+        <div class="identity-scroll" tabindex="0" aria-label="Contact and research interests">
+          <h2>CONTACT</h2>
+          <div class="identity-links">
             <button class="pill-link contact-toggle" type="button" aria-expanded="false" data-contact-label="ORCID" data-contact-value="0000-0003-2931-7354" data-contact-href="https://orcid.org/0000-0003-2931-7354">ORCID</button>
             <button class="pill-link contact-toggle" type="button" aria-expanded="false" data-contact-label="Email" data-contact-value="youkaixiao@smail.nju.edu.cn" data-contact-href="mailto:youkaixiao@smail.nju.edu.cn">Email</button>
             <button class="pill-link contact-toggle" type="button" aria-expanded="false" data-contact-label="Phone" data-contact-value="(+86) 13986695153" data-contact-href="tel:+8613986695153">Phone</button>
           </div>
           <div class="contact-detail-display" aria-live="polite" hidden><span class="contact-detail-label"></span><a class="contact-detail-value"></a></div>
+          <div class="identity-research">
+            <h2>RESEARCH INTERESTS</h2><div class="identity-interests"><span>Consumer Psychology</span><span>Sensory Marketing</span><span>Advertising Design</span><span>Behavioral Decision Making</span><span>Experiential Consumption</span><span>Health Consumption</span></div>
+          </div>
         </div>
-      </section>
+    </aside>
 
-    </main>
-
-    <section class="home-info home-scroll-target reveal" id="profile">
-      <div class="home-section-heading"><span class="page-number">PROFILE</span><div><h2 data-zh="个人简介" data-en="Profile">个人简介</h2><p data-zh="我是肖友凯，南京大学商学院市场营销博士生。我的学术训练横跨市场营销与计算机科学，这让我既关注消费者行为背后的心理机制，也重视如何使用数据与计算方法回答营销问题。" data-en="I am Youkai (Kyle) Xiao, a PhD candidate in Marketing at Nanjing University Business School. My training spans marketing and computer science, shaping my interest in both the psychological mechanisms behind consumer behavior and the use of data and computational methods in marketing research.">我是肖友凯，南京大学商学院市场营销博士生。我的学术训练横跨市场营销与计算机科学，这让我既关注消费者行为背后的心理机制，也重视如何使用数据与计算方法回答营销问题。</p></div></div>
+    <section class="home-info home-scroll-target reveal" id="about">
+      <div class="home-section-heading"><span class="page-number">01 / EDUCATION</span><div><h2>Education</h2><p>Academic training in marketing, consumer behavior, and management.</p></div></div>
       <section class="home-education"><span class="content-label" data-zh="教育背景" data-en="EDUCATION">教育背景</span><div class="school-list">
         <a class="school-card" href="https://nubs.nju.edu.cn/main.htm" target="_blank" rel="noreferrer" aria-label="访问南京大学商学院官网"><img class="school-card-mark" src="图像资源/南大标识.png" alt="南京大学标识" /><div class="school-card-copy"><p class="school-card-year">2022 — 2027</p><h3 data-zh="管理学博士" data-en="Ph.D. in Management">管理学博士</h3><p class="school-card-major" data-zh="消费者行为学方向" data-en="Consumer Behavior">消费者行为学方向</p><p class="school-card-institution" data-zh="南京大学 · 商学院" data-en="Business School, Nanjing University">南京大学 · 商学院</p></div><img class="school-card-name" src="图像资源/南大名字.png" alt="南京大学" /><span class="school-card-arrow" aria-hidden="true">↗</span></a>
         <a class="school-card" href="http://cm.hust.edu.cn/index.htm" target="_blank" rel="noreferrer" aria-label="访问华中科技大学管理学院官网"><img class="school-card-mark" src="图像资源/华科标识.png" alt="华中科技大学标识" /><div class="school-card-copy"><p class="school-card-year">2018 — 2022</p><h3 data-zh="管理学学士" data-en="Bachelor of Management">管理学学士</h3><p class="school-card-major" data-zh="市场营销专业" data-en="Marketing">市场营销专业</p><p class="school-card-institution" data-zh="华中科技大学 · 管理学院" data-en="School of Management, Huazhong University of Science and Technology">华中科技大学 · 管理学院</p></div><img class="school-card-name" src="图像资源/华科名字.png" alt="华中科技大学" /><span class="school-card-arrow" aria-hidden="true">↗</span></a>
@@ -62,6 +64,36 @@
       <div class="interest-grid compact-interest-grid">
         <article class="interest-item"><h3 data-zh="消费者心理" data-en="Consumer Psychology">消费者心理</h3></article><article class="interest-item"><h3 data-zh="感官营销" data-en="Sensory Marketing">感官营销</h3></article><article class="interest-item"><h3 data-zh="广告设计" data-en="Advertising Design">广告设计</h3></article><article class="interest-item"><h3 data-zh="行为决策" data-en="Behavioral Decision Making">行为决策</h3></article><article class="interest-item"><h3 data-zh="体验消费" data-en="Experiential Consumption">体验消费</h3></article><article class="interest-item"><h3 data-zh="健康消费" data-en="Health Consumption">健康消费</h3></article>
       </div>
+    </section>
+
+    <section class="page-main single-page-section home-scroll-target" id="work">
+      <div class="single-section-heading reveal"><span class="page-number">02 / RESEARCH</span><div><h2>Selected Research</h2><p>Publications, conference presentations, and work in progress.</p></div></div>
+      <section class="content-section reveal"><span class="content-label">JOURNAL ARTICLES</span><div class="content-body">
+        <a class="publication-item" href="https://doi.org/10.1080/00218499.2026.2698029" target="_blank" rel="noopener noreferrer"><span class="publication-year">2026</span><div><h2>Denser Advertising Design, Higher Food Calories: How Visual Density Affects Consumer Responses to Food Advertising</h2><p>Youkai (Kyle) Xiao, Yunhui Huang*, Xing-Yu (Marcos) Chu</p><p>Journal of Advertising Research</p></div><span class="round-link" aria-hidden="true">↗</span></a>
+        <a class="publication-item" href="https://jms.ptpress.com.cn/CN/Y2025/V5/I3/145" target="_blank" rel="noopener noreferrer"><span class="publication-year">2025</span><div><h2 data-zh="动态标识的时间隐喻及其对营销效果的影响" data-en="The Temporal Metaphor of Animated Logos and Its Influence on Marketing Effectiveness">动态标识的时间隐喻及其对营销效果的影响</h2><p data-zh="肖友凯；朱东红" data-en="Youkai (Kyle) Xiao, Donghong Zhu*">肖友凯；朱东红</p><p data-zh="《营销科学学报》2025(03)" data-en="Journal of Marketing Science, 2025(03)">《营销科学学报》2025(03)</p></div><span class="round-link" aria-hidden="true">↗</span></a>
+        <a class="publication-item" href="https://journal.psych.ac.cn/xlxb/CN/10.3724/SP.J.1041.2024.01604" target="_blank" rel="noopener noreferrer"><span class="publication-year">2024</span><div><h2 data-zh="语义还是谐音：品牌个性与双关类型的匹配" data-en="Semantic versus Homophonic Puns: The Match Between Brand Personality and Pun Types in Advertisements">语义还是谐音：品牌个性与双关类型的匹配</h2><p data-zh="黄韫慧；肖友凯；初星宇；卢玥" data-en="Yunhui Huang, Youkai (Kyle) Xiao, Xing-Yu (Marcos) Chu*, Yue Lu">黄韫慧；肖友凯；初星宇；卢玥</p><p data-zh="《心理学报》2024(11)" data-en="Acta Psychologica Sinica, 2024(11)">《心理学报》2024(11)</p></div><span class="round-link" aria-hidden="true">↗</span></a>
+      </div></section>
+      <section class="content-section reveal"><span class="content-label">CONFERENCE PAPERS</span><div class="content-body conference-grid">
+        <article class="conference-item" data-year="2026"><div><span class="publication-year">APMA · 2026</span><h3>Denser Advertising Design, Higher Food Calories: How Visual Density Affects Food Advertising Effectiveness</h3><p>Youkai (Kyle) Xiao*, Yunhui Huang, Xing-Yu (Marcos) Chu</p></div><p class="conference-venue" data-zh="中国澳门 · 亚太营销学院年会" data-en="MACAO, CHINA · ASIA-PACIFIC MARKETING ACADEMY ANNUAL CONFERENCE">中国澳门 · 亚太营销学院年会</p></article>
+        <article class="conference-item" data-year="2025"><div><span class="publication-year">ACR · 2025</span><h3>What Makes a Logo Premium? How Brand Logo Kerning Affects Premium Brand Evaluation</h3><p>Yuxuan Sun, Youkai (Kyle) Xiao*, Dickson Tok, Xing-Yu (Marcos) Chu, Yunhui Huang</p></div><p class="conference-venue">WASHINGTON, D.C. · ASSOCIATION FOR CONSUMER RESEARCH</p></article>
+        <article class="conference-item" data-year="2025"><div><span class="publication-year">JMS · 2025</span><h3>Jointly Share in Proximity or Individually Enjoy in Distance? The Effect of Textual Logo Kerning on Purchase Intention</h3><p>Youkai (Kyle) Xiao*, Yunhui Huang, Xing-Yu (Marcos) Chu, Lingyi Tang</p></div><p class="conference-venue" data-zh="成都 · 营销科学学术年会" data-en="CHENGDU · JOURNAL OF MARKETING SCIENCE CONFERENCE">成都 · 营销科学学术年会</p></article>
+      </div></section>
+    </section>
+
+    <section class="page-main single-page-section home-scroll-target" id="experience">
+      <div class="single-section-heading reveal"><span class="page-number">03 / EXPERIENCE</span><div><h2>Academic Experience</h2><p>Teaching, academic activities, peer review, and research recognition.</p></div></div>
+      <section class="content-section reveal"><span class="content-label">TEACHING</span><div class="content-body"><article class="timeline-item"><p class="timeline-year">2025</p><h3 data-zh="大蓝鲸营销研究室第三期消费者行为研究训练营" data-en="Blue Whale Marketing Lab Consumer Behavior Research Camp, Cohort III">大蓝鲸营销研究室第三期消费者行为研究训练营</h3><p data-zh="助教" data-en="Teaching Assistant">助教</p></article><article class="timeline-item"><p class="timeline-year">SPRING 2025</p><h3 data-zh="消费者行为学（本科）" data-en="Consumer Behavior (Undergraduate)">消费者行为学（本科）</h3><p data-zh="课程助教" data-en="Teaching Assistant">课程助教</p></article><article class="timeline-item"><p class="timeline-year">FALL 2023</p><h3 data-zh="市场营销学（MBA）" data-en="Marketing (MBA)">市场营销学（MBA）</h3><p data-zh="课程助教" data-en="Teaching Assistant">课程助教</p></article></div></section>
+      <section class="content-section reveal"><span class="content-label">ACADEMIC SERVICE</span><div class="content-body service-grid">
+        <article class="timeline-item service-summary" aria-label="Academic service">
+          <dl class="service-rows">
+            <div class="service-row"><dt>《Journal of Advertising Research》</dt><dd>Anonymous Reviewer</dd></div>
+            <div class="service-row"><dt>《Cultural Industry Research》</dt><dd>Reviewed manuscripts for the journal four times.</dd></div>
+            <div class="service-row"><dt>《Journal of Business Ethics》</dt><dd>Reviewed manuscripts for the journal once.</dd></div>
+            <div class="service-row"><dt>《Association for Consumer Research》</dt><dd>Reviewed manuscripts for the conference once.</dd></div>
+          </dl>
+        </article>
+      </div></section>
+      <section class="content-section reveal"><span class="content-label">HONORS</span><div class="content-body"><article class="timeline-item" data-year="2024"><p class="timeline-year">2024</p><h3 data-zh="最佳会议论文奖" data-en="Best Conference Paper Award">最佳会议论文奖</h3><p data-zh="2024 KSMS 国际会议 · 高丽大学 · 韩国，首尔" data-en="2024 KSMS International Conference · Korea University · Seoul, South Korea">2024 KSMS 国际会议 · 高丽大学 · 韩国，首尔</p></article></div></section>
     </section>
 
   </body>

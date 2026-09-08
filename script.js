@@ -1,4 +1,16 @@
 const languageButton = document.querySelector(".language-toggle");
+// Measure natural content first, then give every record the tallest required height.
+// Recalculate on language/font/viewport changes so equal sizing never clips text.
+function equalizeRecordHeights() {
+  const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #work .conference-item, #experience .timeline-item')];
+  if (!records.length) return;
+  document.documentElement.style.removeProperty('--record-height');
+  const height = Math.ceil(Math.max(...records.map(record => record.getBoundingClientRect().height)));
+  document.documentElement.style.setProperty('--record-height', `${height}px`);
+}
+window.addEventListener('resize', equalizeRecordHeights);
+window.addEventListener('load', equalizeRecordHeights);
+document.fonts?.ready.then(equalizeRecordHeights);
 let currentLanguage = localStorage.getItem("preferredLanguage") === "en" ? "en" : "zh";
 
 const cvButton = document.createElement("button");
@@ -11,18 +23,13 @@ cvButton.setAttribute("data-en", "CV · PRIVATE");
 cvButton.textContent = "CV · 暂未公开";
 document.querySelector(".header-actions").insertBefore(cvButton, languageButton);
 
-const currentPage = window.location.pathname.split("/").pop() || "index.html";
-const sitePages = [
-  { file: "index.html", anchor: "#home", number: "00", zh: "网站首页", en: "Home" },
-  { file: "publications.html", number: "01", zh: "学术成果", en: "Work" },
-  { file: "experience.html", number: "02", zh: "学术经历", en: "Experience" },
+document.body.classList.add("home-page");
+const siteSections = [
+  { anchor: "#home", number: "00", zh: "首页", en: "Home" },
+  { anchor: "#about", number: "01", zh: "教育", en: "Education" },
+  { anchor: "#work", number: "02", zh: "成果", en: "Work" },
+  { anchor: "#experience", number: "03", zh: "经历", en: "Experience" },
 ];
-
-if (currentPage !== "index.html") {
-  document.body.classList.add("detail-page");
-} else {
-  document.body.classList.add("home-page");
-}
 
 const mobileQuery = window.matchMedia("(max-width: 680px)");
 function syncDeviceMode() {
@@ -36,10 +43,9 @@ mobileQuery.addEventListener("change", syncDeviceMode);
 const sectionNav = document.createElement("nav");
 sectionNav.className = "section-nav";
 sectionNav.setAttribute("aria-label", "Section navigation");
-sectionNav.innerHTML = sitePages
-  .map((page) => {
-    const isCurrent = page.file === currentPage;
-    return `<a class="section-switch${isCurrent ? " is-current" : ""}" href="${page.file}"${isCurrent ? ' aria-current="page"' : ""}><small>${page.number}</small><span data-zh="${page.zh}" data-en="${page.en}">${page.zh}</span></a>`;
+sectionNav.innerHTML = siteSections
+  .map((section, index) => {
+    return `<a class="section-switch${index === 0 ? " is-current" : ""}" href="${section.anchor}"><small>${section.number}</small><span data-zh="${section.zh}" data-en="${section.en}">${section.zh}</span></a>`;
   })
   .join("");
 document.querySelector(".header-actions").prepend(sectionNav);
@@ -139,6 +145,7 @@ function setLanguage(language) {
   languageButton.setAttribute("aria-label", language === "zh" ? "切换至英文" : "Switch to Chinese");
   localStorage.setItem("preferredLanguage", language);
   applyScriptFonts();
+  requestAnimationFrame(equalizeRecordHeights);
 }
 
 languageButton.addEventListener("click", () => setLanguage(currentLanguage === "zh" ? "en" : "zh"));
@@ -186,3 +193,21 @@ const observer = new IntersectionObserver(
   { threshold: 0.1 },
 );
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+const navLinks = [...document.querySelectorAll(".section-switch")];
+const navObserver = new IntersectionObserver((entries) => {
+  const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+  if (!visible) return;
+  navLinks.forEach((link) => link.classList.toggle("is-current", link.getAttribute("href") === `#${visible.target.id}`));
+}, { rootMargin: "-25% 0px -60%", threshold: 0 });
+document.querySelectorAll(".home-scroll-target[id]:not(#home)").forEach((section) => navObserver.observe(section));
+
+const homeLink = document.querySelector('.section-switch[href="#home"]');
+homeLink?.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 40) return;
+  navLinks.forEach((link) => link.classList.toggle("is-current", link === homeLink));
+}, { passive: true });
