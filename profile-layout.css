@@ -31,12 +31,21 @@ body.home-page .publication-item:focus-visible { outline: 2px solid var(--blue-d
 .identity-scroll { min-height: 0; padding: 26px 16px 48px; border-top: .25pt solid #bcc8d0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #9db4c4 transparent; }
 .identity-scroll h2 { margin: 0 0 24px; text-align: center; font-size: 14px; letter-spacing: .08em; color: #276789; }
 .identity-links { display: grid; gap: 18px; }
-.identity-links .contact-toggle { width: 100%; height: 48px; font-size: 14px; border: .25pt solid #99adbb; }
+.identity-links :is(.contact-toggle, .contact-link) { width: 100%; height: 48px; display: grid; place-items: center; font-size: 14px; border: .25pt solid #99adbb; }
 .identity-research { margin-top: 32px; padding-top: 32px; border-top: .25pt solid #bcc8d0; }
 .identity-interests { display: grid; gap: 18px; border: none; padding: 0; }
 .identity-interests > span { display: grid; place-items: center; min-height: 52px; padding: 10px; border: .25pt solid #aabcc8; border-radius: 8px; font-size: 14px; text-align: center; line-height: 1.45; }
+
+/* Contact details need to remain comfortably legible after a button is opened. */
+.contact-detail-display,
+.contact-detail-display .contact-detail-label,
+.contact-detail-display .contact-detail-value {
+  font-size: 20px !important;
+  line-height: 1.55;
+}
+.contact-detail-label { display: none; }
 @media (min-width: 1081px) {
-  .home-page .site-header { position: fixed !important; inset: 0 0 auto; height: var(--header-size) !important; z-index: 30; }
+  .home-page .site-header { position: fixed !important; inset: 0 0 auto; height: var(--header-size) !important; padding: 0 var(--gutter) !important; align-items: center !important; z-index: 30; }
   .identity-rail { position: fixed; z-index: 35; left: var(--page-edge); top: calc(var(--header-size) - var(--photo-height) / 5); bottom: 20px; display: flex; flex-direction: column; }
   .identity-scroll { flex: 1; }
   .home-page .home-info, .home-page .single-page-section { width: auto !important; margin-left: calc(var(--page-edge) + var(--rail-size) + var(--rail-gap)) !important; margin-right: var(--page-edge) !important; scroll-margin-top: 175px; }
@@ -47,4 +56,48 @@ body.home-page .publication-item:focus-visible { outline: 2px solid var(--blue-d
 @media (max-width: 1080px) {
   .identity-rail { margin: 32px auto; max-width: calc(100% - 40px); }
   .identity-scroll { overflow: visible; }
+}
+
+/* A phone uses content-height cards: desktop's shared record height leaves
+   excessive blank space after wrapped records. */
+@media (max-width: 680px) {
+  .identity-links :is(.contact-toggle, .contact-link) {
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    flex: 0 0 48px !important;
+    box-sizing: border-box;
+  }
+  .home-page .site-header {
+    padding-top: .95rem;
+    padding-bottom: .8rem;
+  }
+  .home-page .section-nav {
+    margin-top: .25rem;
+    align-items: center;
+  }
+  .home-page .section-switch {
+    font-size: clamp(.64rem, 2.9vw, .74rem);
+  }
+  body.home-page :is(#about, #work, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 1rem;
+  }
+  body.home-page :is(#about, #work, #experience) :is(.school-list, .content-body) { gap: .7rem; }
+  #about .school-card { grid-template-columns: 58px minmax(0, 1fr); gap: .8rem; }
+  #about .school-card-mark { width: 58px; height: 58px; }
+  #about .school-card-copy h3 { font-size: 1.35rem; line-height: 1.2; }
+  #about .school-card-major,
+  #about .school-card-institution { font-size: .78rem; line-height: 1.4; }
+  #work .publication-item h2,
+  #work .conference-item h3 { font-size: 1.05rem !important; line-height: 1.35; }
+  #work .publication-item p,
+  #work .conference-item p { font-size: .78rem; line-height: 1.55; }
+  #experience .timeline-item h3 { font-size: 1.15rem; line-height: 1.3; }
+  #experience .timeline-item p,
+  #experience .service-row { font-size: .8rem; line-height: 1.5; }
+  #experience .service-rows { gap: .7rem; }
+  .contact-detail-display { min-height: 3.25rem; font-size: 20px !important; }
 }

@@ -2,6 +2,12 @@ const languageButton = document.querySelector(".language-toggle");
 // Measure natural content first, then give every record the tallest required height.
 // Recalculate on language/font/viewport changes so equal sizing never clips text.
 function equalizeRecordHeights() {
+  // On a narrow viewport, equally tall rows produce large, empty cards when
+  // one record (for example, a paper title) wraps onto several lines.
+  if (window.matchMedia("(max-width: 680px)").matches) {
+    document.documentElement.style.removeProperty('--record-height');
+    return;
+  }
   const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #work .conference-item, #experience .timeline-item')];
   if (!records.length) return;
   document.documentElement.style.removeProperty('--record-height');
@@ -25,10 +31,9 @@ document.querySelector(".header-actions").insertBefore(cvButton, languageButton)
 
 document.body.classList.add("home-page");
 const siteSections = [
-  { anchor: "#home", number: "00", zh: "首页", en: "Home" },
-  { anchor: "#about", number: "01", zh: "教育", en: "Education" },
-  { anchor: "#work", number: "02", zh: "成果", en: "Work" },
-  { anchor: "#experience", number: "03", zh: "经历", en: "Experience" },
+  { anchor: "#about", number: "01", zh: "教育背景", en: "Education" },
+  { anchor: "#work", number: "02", zh: "学术成果", en: "Work" },
+  { anchor: "#experience", number: "03", zh: "学术经历", en: "Experience" },
 ];
 
 const mobileQuery = window.matchMedia("(max-width: 680px)");
@@ -208,6 +213,6 @@ homeLink?.addEventListener("click", (event) => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 40) return;
+  if (!homeLink || window.scrollY > 40) return;
   navLinks.forEach((link) => link.classList.toggle("is-current", link === homeLink));
 }, { passive: true });
