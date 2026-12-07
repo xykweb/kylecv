@@ -8,7 +8,7 @@ function equalizeRecordHeights() {
     document.documentElement.style.removeProperty('--record-height');
     return;
   }
-  const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #work .conference-item, #experience .timeline-item')];
+  const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #experience .timeline-item:not(.image-card)')];
   if (!records.length) return;
   document.documentElement.style.removeProperty('--record-height');
   const height = Math.ceil(Math.max(...records.map(record => record.getBoundingClientRect().height)));
@@ -17,6 +17,22 @@ function equalizeRecordHeights() {
 window.addEventListener('resize', equalizeRecordHeights);
 window.addEventListener('load', equalizeRecordHeights);
 document.fonts?.ready.then(equalizeRecordHeights);
+
+// Native dialog provides keyboard focus management and Escape-to-close.
+const imageDialog = document.createElement('dialog');
+imageDialog.className = 'image-dialog';
+imageDialog.setAttribute('aria-label', '图片预览');
+imageDialog.innerHTML = '<button class="image-dialog-close" type="button" aria-label="关闭图片">×</button><img alt="">';
+document.body.append(imageDialog);
+imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => imageDialog.close());
+imageDialog.addEventListener('click', event => { if (event.target === imageDialog) imageDialog.close(); });
+document.querySelectorAll('.image-preview').forEach(button => button.addEventListener('click', () => {
+  const source = button.querySelector('img');
+  const enlarged = imageDialog.querySelector('img');
+  enlarged.src = source.src;
+  enlarged.alt = source.alt;
+  imageDialog.showModal();
+}));
 let currentLanguage = localStorage.getItem("preferredLanguage") === "en" ? "en" : "zh";
 
 const cvButton = document.createElement("button");
@@ -61,7 +77,7 @@ mascot.setAttribute("aria-label", "Website mascot");
 mascot.innerHTML = `
   <div class="mascot-speech" data-zh="嗨，欢迎来访！" data-en="Hi, welcome!">嗨，欢迎来访！</div>
   <button class="mascot-character" type="button" aria-label="Say hi">
-    <img src="图像资源/Q版形象-透明.png" alt="肖友凯的 Q 版形象" data-zh-alt="肖友凯的 Q 版形象" data-en-alt="Kyle Xiao's cartoon character" />
+    <img src="网站图标/Q版形象-透明.png" alt="肖友凯的 Q 版形象" data-zh-alt="肖友凯的 Q 版形象" data-en-alt="Kyle Xiao's cartoon character" />
   </button>`;
 document.body.append(mascot);
 mascot.querySelector(".mascot-character").addEventListener("click", () => {
