@@ -33,7 +33,7 @@ document.querySelectorAll('.image-preview').forEach(button => button.addEventLis
   enlarged.alt = source.alt;
   imageDialog.showModal();
 }));
-let currentLanguage = localStorage.getItem("preferredLanguage") === "en" ? "en" : "zh";
+let currentLanguage = "en";
 
 const cvButton = document.createElement("button");
 cvButton.className = "header-link cv-placeholder";
@@ -169,8 +169,7 @@ function setLanguage(language) {
   requestAnimationFrame(equalizeRecordHeights);
 }
 
-languageButton.addEventListener("click", () => setLanguage(currentLanguage === "zh" ? "en" : "zh"));
-setLanguage(currentLanguage);
+setLanguage("en");
 
 const contactButtons = document.querySelectorAll(".contact-toggle");
 const contactDisplay = document.querySelector(".contact-detail-display");
