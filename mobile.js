@@ -1,0 +1,11 @@
+'use strict';
+document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset.en;});
+const sections=['about','work','honors','experience'],positions={};let current='about';
+const profile=document.querySelector('#profile');
+function activate(id,restore=false){if(!sections.includes(id))id='about';positions[current]=window.scrollY;current=id;sections.forEach(key=>document.getElementById(key).hidden=key!==id);profile.hidden=id!=='about';document.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.section===id)));if(!restore)history.replaceState(null,'','#'+id);window.scrollTo(0,restore?0:positions[id]||0);}
+document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>activate(b.dataset.section));
+const dialog=document.querySelector('#photo-dialog');function openPhoto(img){const full=dialog.querySelector('img');full.src=img.src;full.alt=img.alt;dialog.showModal();}dialog.querySelector('button').onclick=()=>dialog.close();dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
+document.querySelectorAll('.conference-item .image-preview').forEach(button=>{const img=button.querySelector('img'),card=button.closest('.conference-item');const bg=img.cloneNode();bg.alt='';bg.className='conference-background';card.prepend(bg);button.className='photo-open';button.setAttribute('aria-label','View conference photo');button.textContent='↗';button.onclick=()=>openPhoto(img);});
+document.querySelectorAll('.timeline-item .image-preview').forEach(b=>b.onclick=()=>openPhoto(b.querySelector('img')));
+document.querySelectorAll('.paper-link').forEach(a=>{a.textContent='↗';a.setAttribute('aria-label','Open publication');});
+activate(location.hash.slice(1),true);window.addEventListener('hashchange',()=>activate(location.hash.slice(1),true));
