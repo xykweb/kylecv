@@ -248,3 +248,26 @@ body.home-page .publication-item { display: block; padding-right: 3.5rem; }
   body.home-page #honors .image-card .image-preview { width: 70%; }
   .home-page .school-card-copy h3 { font-size: 1.15rem; }
 }
+
+/* Conference photos are decorative layers and never consume a text column. */
+body.home-page #work .conference-item.image-card { display: block; position: relative; isolation: isolate; overflow: hidden; }
+#work .conference-item .image-card-copy { position: relative; z-index: 2; width: 100%; }
+body.home-page #work .conference-item.image-card .image-preview { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; opacity: .18; pointer-events: none; cursor: default; -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 100%); mask-image: linear-gradient(90deg, transparent 10%, #000 100%); }
+#work .conference-item .image-preview img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+@media (max-width: 680px) {
+  .home-page .site-header { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 10px !important; height: auto !important; min-height: 64px !important; padding: 10px 14px !important; }
+  .home-page .brand-avatar.image-preview { width: 38px !important; height: 38px !important; flex: 0 0 38px !important; }
+  .home-page .header-actions { display: contents; }
+  .home-page .section-nav { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)) !important; order: initial !important; width: auto !important; flex: 1; min-width: 0; margin: 0 !important; gap: 2px; }
+  .home-page .section-switch { min-width: 0; padding: 10px 3px !important; font-size: 11px !important; text-align: center; }
+  .home-page .identity-rail { display: grid; grid-template-columns: minmax(0,1fr) 104px; column-gap: 16px; row-gap: 12px; width: auto; max-width: none; margin: 24px 16px; align-items: start; }
+  .identity-fixed { display: contents; }
+  .identity-portrait { grid-column: 2; grid-row: 1 / 3; width: 104px; height: 140px; padding: 4px; }
+  .identity-name { grid-column: 1; grid-row: 1; padding: 0; text-align: left; }
+  .identity-en { font-size: 20px; white-space: normal; }
+  .identity-scroll { grid-column: 1; grid-row: 2; padding: 0; border: 0; overflow: visible; }
+  .identity-scroll h2 { text-align: left; font-size: 11px; margin: 0 0 8px; }
+  .identity-links { gap: 8px; }
+  .identity-links .contact-entry { border: 0; border-radius: 0; padding: 0; text-align: left; gap: 2px; font-size: 12px; }
+  .contact-entry span:first-child { font-size: 10px; }
+}
