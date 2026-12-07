@@ -2,12 +2,15 @@ const languageButton = document.querySelector(".language-toggle");
 // Measure natural content first, then give every record the tallest required height.
 // Recalculate on language/font/viewport changes so equal sizing never clips text.
 function equalizeRecordHeights() {
-  // On a narrow viewport, equally tall rows produce large, empty cards when
-  // one record (for example, a paper title) wraps onto several lines.
-  if (window.matchMedia("(max-width: 680px)").matches) {
+  if (window.matchMedia('(max-width: 680px)').matches) {
+    const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #work .conference-item, #honors .timeline-item, #experience .timeline-item')];
+    document.documentElement.style.removeProperty('--mobile-record-height');
     document.documentElement.style.removeProperty('--record-height');
+    const heights = records.map(r => r.getBoundingClientRect().height).filter(h => h > 0);
+    if (heights.length) document.documentElement.style.setProperty('--mobile-record-height', Math.ceil(Math.max(...heights)) + 'px');
     return;
   }
+  document.documentElement.style.removeProperty('--mobile-record-height');
   const records = [...document.querySelectorAll('#about .school-card, #work .publication-item, #experience .timeline-item:not(.image-card)')];
   if (!records.length) return;
   document.documentElement.style.removeProperty('--record-height');

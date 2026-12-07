@@ -271,3 +271,18 @@ body.home-page #work .conference-item.image-card .image-preview { position: abso
   .identity-links .contact-entry { border: 0; border-radius: 0; padding: 0; text-align: left; gap: 2px; font-size: 12px; }
   .contact-entry span:first-child { font-size: 10px; }
 }
+
+/* Keep photo preview controls distinct from the decorative image layer. */
+body.home-page #work .conference-item.image-card .image-preview { z-index: 3; opacity: 1; -webkit-mask-image: none; mask-image: none; }
+#work .conference-item .image-preview img { opacity: .18; -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000); mask-image: linear-gradient(90deg, transparent 10%, #000); pointer-events: none; }
+#work .conference-item .image-preview::after { content: '↗'; position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; color: #245f82; background: rgba(234,243,248,.9); border-radius: 50%; font-size: 22px; pointer-events: auto; cursor: zoom-in; }
+#work .conference-item .image-preview:focus-visible { outline: 2px solid #245f82; outline-offset: -3px; }
+#work .conference-item .image-card-copy { padding-right: 30px; box-sizing: border-box; }
+@media (max-width: 680px) {
+  body.home-page #about > .home-section-heading,
+  .home-page .single-section-heading { display: flex !important; flex-direction: column; align-items: flex-start; gap: 5px !important; padding: 14px 16px !important; margin-bottom: 14px !important; border-radius: 14px !important; }
+  .home-page .home-section-heading h2,
+  .home-page .single-section-heading h2 { font-size: clamp(18px, 5.5vw, 24px) !important; line-height: 1.2 !important; letter-spacing: -.02em; margin: 0 !important; white-space: nowrap; }
+  .home-page :is(.home-section-heading,.single-section-heading) .page-number { font-size: 10px; }
+  body.home-page :is(#about,#work,#honors,#experience) :is(.school-card,.publication-item,.conference-item,.timeline-item) { height: var(--mobile-record-height,auto) !important; min-height: 0 !important; box-sizing: border-box; }
+}
