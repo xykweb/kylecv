@@ -286,3 +286,5 @@ body.home-page #work .conference-item.image-card .image-preview { z-index: 3; op
   .home-page :is(.home-section-heading,.single-section-heading) .page-number { font-size: 10px; }
   body.home-page :is(#about,#work,#honors,#experience) :is(.school-card,.publication-item,.conference-item,.timeline-item) { height: var(--mobile-record-height,auto) !important; min-height: 0 !important; box-sizing: border-box; }
 }
+
+.identity-cn{display:block;margin-top:8px;color:#526b7c;font-size:20px;line-height:1.4;font-weight:400}
