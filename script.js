@@ -49,7 +49,8 @@ document.body.classList.add("home-page");
 const siteSections = [
   { anchor: "#about", number: "01", zh: "教育背景", en: "Education" },
   { anchor: "#work", number: "02", zh: "学术成果", en: "Work" },
-  { anchor: "#experience", number: "03", zh: "学术经历", en: "Experience" },
+  { anchor: "#honors", number: "03", zh: "荣誉奖励", en: "Honors" },
+  { anchor: "#experience", number: "04", zh: "学术经历", en: "Experience" },
 ];
 
 const mobileQuery = window.matchMedia("(max-width: 680px)");

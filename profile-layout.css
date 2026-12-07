@@ -14,9 +14,9 @@
 #experience .service-row dt { margin: 0; text-align: left; color: var(--ink); }
 #experience .service-row dd { margin: 0; text-align: right; color: var(--muted); }
 #experience .service-row :is(dt, dd) { min-width: 0; overflow-wrap: break-word; }
-body.home-page :is(#about, #work, #experience) :is(.school-list, .content-body) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; min-width: 0; }
-body.home-page :is(#about, #work, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) { width: 100%; height: var(--record-height, auto); min-height: 220px; margin: 0; padding: 24px; border-radius: 18px; box-sizing: border-box; }
-body.home-page :is(#about, #work, #experience) :is(h2, h3) { overflow-wrap: anywhere; }
+body.home-page :is(#about, #work, #honors, #experience) :is(.school-list, .content-body) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; min-width: 0; }
+body.home-page :is(#about, #work, #honors, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) { width: 100%; height: var(--record-height, auto); min-height: 220px; margin: 0; padding: 24px; border-radius: 18px; box-sizing: border-box; }
+body.home-page :is(#about, #work, #honors, #experience) :is(h2, h3) { overflow-wrap: anywhere; }
 body.home-page .publication-item { grid-template-columns: minmax(0, 1fr) 40px; align-content: center; }
 body.home-page .publication-item .publication-year { grid-column: 1 / -1; }
 body.home-page .publication-item:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 4px; }
@@ -58,7 +58,7 @@ body.home-page .publication-item:focus-visible { outline: 2px solid var(--blue-d
 }
 
 /* Conference and award cards grow with their contents and keep the preview on the right. */
-body.home-page :is(#work, #experience) .image-card {
+body.home-page :is(#work, #honors, #experience) .image-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(120px, 28%);
   align-items: center;
@@ -69,15 +69,15 @@ body.home-page :is(#work, #experience) .image-card {
 .image-card-copy { min-width: 0; }
 .image-preview { position: relative; z-index: 2; width: 100%; padding: 4px; border: 1px solid #b8cedb; border-radius: 10px; background: #fff; cursor: zoom-in; }
 .image-preview img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
-body.home-page :is(#work, #experience) .image-card .image-preview { width: 70%; justify-self: end; }
-#experience .image-card .image-preview { padding: 0; overflow: hidden; background: transparent; }
-#experience .image-card .image-preview img { aspect-ratio: auto; height: auto; }
+body.home-page :is(#work, #honors, #experience) .image-card .image-preview { width: 70%; justify-self: end; }
+#honors .image-card .image-preview { padding: 0; overflow: hidden; background: transparent; }
+#honors .image-card .image-preview img { aspect-ratio: auto; height: auto; }
 .image-dialog { max-width: 94vw; max-height: 92vh; padding: 2.75rem 1rem 1rem; border: 0; border-radius: 12px; background: #f4f9fc; }
 .image-dialog::backdrop { background: rgba(8, 25, 38, .85); }
 .image-dialog img { display: block; max-width: 90vw; max-height: 80vh; object-fit: contain; }
 .image-dialog-close { position: absolute; top: .35rem; right: .7rem; border: 0; background: transparent; color: #15364d; font-size: 2rem; cursor: pointer; }
 @media (max-width: 680px) {
-  body.home-page :is(#work, #experience) .image-card { grid-template-columns: minmax(0, 1fr) 88px; gap: .7rem; }
+  body.home-page :is(#work, #honors, #experience) .image-card { grid-template-columns: minmax(0, 1fr) 88px; gap: .7rem; }
 }
 @media (min-width: 1081px) {
   .home-page .site-header { position: fixed !important; inset: 0 0 auto; height: var(--header-size) !important; padding: 0 var(--gutter) !important; align-items: center !important; z-index: 30; }
@@ -115,12 +115,12 @@ body.home-page :is(#work, #experience) .image-card .image-preview { width: 70%; 
   .home-page .section-switch {
     font-size: clamp(.64rem, 2.9vw, .74rem);
   }
-  body.home-page :is(#about, #work, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) {
+  body.home-page :is(#about, #work, #honors, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) {
     height: auto !important;
     min-height: 0 !important;
     padding: 1rem;
   }
-  body.home-page :is(#about, #work, #experience) :is(.school-list, .content-body) { gap: .7rem; }
+  body.home-page :is(#about, #work, #honors, #experience) :is(.school-list, .content-body) { gap: .7rem; }
   #about .school-card { grid-template-columns: 58px minmax(0, 1fr); gap: .8rem; }
   #about .school-card-mark { width: 58px; height: 58px; }
   #about .school-card-copy h3 { font-size: 1.35rem; line-height: 1.2; }
@@ -175,4 +175,46 @@ body::after { display: none; }
   .home-page .site-header { padding-top: .55rem; padding-bottom: .45rem; }
   .home-page .section-switch { height: 36px; }
   .home-page .home-education, .home-page .content-section { background: #fff; border: 1px solid rgba(29,29,31,.06); border-radius: 20px; box-shadow: 0 4px 18px rgba(29,29,31,.04); }
+}
+
+/* Web interpretation of the HIG: readable content, obvious focus, adaptive controls. */
+.home-page :is(a, button):focus-visible { outline: 3px solid #005fae; outline-offset: 3px; }
+.image-dialog-close { width: 44px; height: 44px; display: grid; place-items: center; }
+.home-page .section-switch { min-height: 44px; font-size: .9rem; }
+.home-page .content-label, .home-page :is(.publication-year, .timeline-year, .school-card-year) { font-size: .8rem; letter-spacing: .02em; }
+.home-page :is(.content-body p, .school-card-major, .school-card-institution, .conference-item p) { font-size: 1rem; line-height: 1.6; }
+.home-page .conference-item .conference-venue { font-size: 1rem !important; }
+body.home-page :is(#about, #work, #honors, #experience) :is(.school-card, .publication-item, .conference-item, .timeline-item) { height: auto; min-height: 0; }
+.home-page .identity-scroll { scrollbar-color: #788a99 transparent; }
+@media (max-width: 680px) {
+  .home-page .section-switch { height: auto; min-height: 44px; padding: .4rem .25rem; font-size: .8rem; }
+  .home-page .research-interest-grid > div { font-size: .875rem; }
+  .home-page :is(.content-body p, .school-card-major, .school-card-institution, .conference-item p) { font-size: .9rem; }
+  .home-page .conference-item .conference-venue { font-size: .9rem !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home-page .site-header { background: #f6f8fb !important; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .home-page :is(.school-card, .publication-item, .conference-item, .timeline-item, .research-interest-grid > div) { border-color: #687987; }
+}
+
+/* Blue-gray canvas and softer layered surfaces retain the site's academic identity. */
+:root { --paper: #e4eff6; --paper-deep: #d6e7f1; --ink: #15364d; --muted: #506d80; --blue: #397da8; --blue-dark: #245f82; }
+body::before { background: linear-gradient(145deg, #edf5f9 0%, #dcecf5 55%, #d2e5f1 100%); }
+.home-page .site-header { background: rgba(220,235,245,.94) !important; border-bottom-color: rgba(36,95,130,.18); }
+.home-page .section-switch.is-current { background: #245f82; color: #fff; }
+.home-page .section-switch.is-current small { color: #d9effa; }
+.home-page :is(.school-card, .publication-item, .conference-item, .timeline-item, .research-interest-grid > div) { background: #eaf3f8; border-color: rgba(75,125,155,.18); box-shadow: 0 3px 14px rgba(37,84,113,.06); }
+.home-page :is(.school-card, .publication-item, .conference-item, .timeline-item):hover { background: #f1f8fb; }
+.home-page .content-label { background: #d4e8f3; color: #245f82; }
+@media (min-width: 1081px) {
+  .home-page .home-info, .home-page .single-page-section { background: #dfeef6 !important; border-color: rgba(75,125,155,.16); box-shadow: 0 8px 30px rgba(37,84,113,.08); }
+}
+@media (max-width: 820px) {
+  .home-page .section-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .home-page .home-education, .home-page .content-section { background: #dfeef6; border-color: rgba(75,125,155,.16); }
+  .home-page .section-switch { font-size: clamp(.7rem, 2.8vw, .8rem); }
 }
