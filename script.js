@@ -38,14 +38,11 @@ document.querySelectorAll('.image-preview').forEach(button => button.addEventLis
 }));
 let currentLanguage = "en";
 
-const cvButton = document.createElement("button");
-cvButton.className = "header-link cv-placeholder";
-cvButton.type = "button";
-cvButton.disabled = true;
-cvButton.setAttribute("aria-disabled", "true");
-cvButton.setAttribute("data-zh", "CV · 暂未公开");
-cvButton.setAttribute("data-en", "CV · PRIVATE");
-cvButton.textContent = "CV · 暂未公开";
+const cvButton = document.createElement("a");
+cvButton.className = "header-link cv-download";
+cvButton.href = "RESUME.pdf";
+cvButton.download = "RESUME.pdf";
+cvButton.textContent = "Download CV";
 document.querySelector(".header-actions").insertBefore(cvButton, languageButton);
 
 document.body.classList.add("home-page");
