@@ -239,7 +239,9 @@ body.home-page .publication-item { display: block; padding-right: 3.5rem; }
 .identity-links .contact-entry { display: flex; flex-direction: column; gap: .25rem; padding: .7rem .8rem; border: 1px solid rgba(36,95,130,.25); border-radius: 12px; color: #15364d; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; text-align: center; }
 .contact-entry span:first-child { color: #245f82; font-size: .75rem; font-weight: 600; }
 .contact-entry:hover { background: rgba(255,255,255,.45); }
-.home-page .cv-download { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid rgba(220,239,250,.45); border-radius: 10px; color: #f1f8fc; text-transform: none; white-space: nowrap; }
+.home-page .cv-download { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; border: 1px solid rgba(220,239,250,.65); border-radius: 10px; background: rgba(255,255,255,.13); color: #fff; font-weight: 600; text-transform: none; white-space: nowrap; }
+.cv-icon { width: 23px; height: 27px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.cv-icon text { fill: currentColor; stroke: none; font: 700 6px Arial, sans-serif; }
 .home-page .cv-download:hover { background: #d8eaf4; color: #173f5a; }
 @media (max-width: 820px) {
   .home-page .cv-download { order: 2; padding: .5rem .75rem; }

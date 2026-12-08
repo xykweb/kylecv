@@ -42,7 +42,7 @@ const cvButton = document.createElement("a");
 cvButton.className = "header-link cv-download";
 cvButton.href = "RESUME.pdf";
 cvButton.download = "RESUME.pdf";
-cvButton.textContent = "Download CV";
+cvButton.innerHTML = '<svg class="cv-icon" viewBox="0 0 24 28" aria-hidden="true" focusable="false"><path d="M4 1.5h10l6 6v19H4z"/><path d="M14 1.5v6h6"/><text x="12" y="20" text-anchor="middle">PDF</text></svg><span>Download CV</span>';
 document.querySelector(".header-actions").insertBefore(cvButton, languageButton);
 
 document.body.classList.add("home-page");
