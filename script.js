@@ -29,6 +29,11 @@ imageDialog.innerHTML = '<button class="image-dialog-close" type="button" aria-l
 document.body.append(imageDialog);
 imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => imageDialog.close());
 imageDialog.addEventListener('click', event => { if (event.target === imageDialog) imageDialog.close(); });
+document.querySelectorAll('#work .conference-item .image-preview').forEach(button => {
+  const label = document.createElement('span');
+  label.textContent = '会议相册';
+  button.append(label);
+});
 document.querySelectorAll('.image-preview').forEach(button => button.addEventListener('click', () => {
   const source = button.querySelector('img');
   const enlarged = imageDialog.querySelector('img');
@@ -42,6 +47,10 @@ const cvButton = document.createElement("a");
 cvButton.className = "header-link cv-download";
 cvButton.href = "RESUME.pdf";
 cvButton.download = "RESUME.pdf";
+cvButton.addEventListener("click", event => {
+  const password = window.prompt("Enter the CV password:");
+  if (password !== "2026") { event.preventDefault(); if (password !== null) window.alert("Incorrect password."); }
+});
 cvButton.innerHTML = '<svg class="cv-icon" viewBox="0 0 24 28" aria-hidden="true" focusable="false"><path d="M4 1.5h10l6 6v19H4z"/><path d="M14 1.5v6h6"/><text x="12" y="20" text-anchor="middle">PDF</text></svg><span>Download CV</span>';
 document.querySelector(".header-actions").insertBefore(cvButton, languageButton);
 

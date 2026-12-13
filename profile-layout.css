@@ -293,3 +293,9 @@ body.home-page #work .conference-item.image-card .image-preview { z-index: 3; op
 }
 
 .identity-cn{display:block;margin-top:8px;color:#526b7c;font-size:20px;line-height:1.4;font-weight:400}
+
+/* Conference photos are shown only on request, not behind the text. */
+body.home-page #work .conference-item.image-card .image-preview { inset: auto .9rem auto auto; top: .9rem; width: auto; height: auto; padding: .45rem .7rem; border: 1px solid #aac8d9; border-radius: 8px; background: #e4f0f6; opacity: 1; pointer-events: auto; cursor: pointer; }
+#work .conference-item .image-preview img, #work .conference-item .image-preview::after { display: none; }
+#work .conference-item .image-preview span { display: block; color: #245f82; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+#work .conference-item .image-card-copy { padding: 2.5rem 0 0; }
